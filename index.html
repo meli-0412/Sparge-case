@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doll Adopts a Dog Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Doll Adopts a Dog</h1>
+        <div id="start-screen">
+            <p>The girl is searching for a dog to adopt...</p>
+            <button id="start-btn">Start</button>
+        </div>
+        <div id="dog-select-screen" style="display:none;">
+            <p>Choose a dog to adopt:</p>
+            <button id="choose-dog1">Dog 1 (Maze Challenge)</button>
+            <button id="choose-dog2">Dog 2 (Room Challenge)</button>
+        </div>
+        <div id="maze-challenge" style="display:none;">
+            <div id="maze">
+                <!-- Maze grid and elements will be rendered by JS -->
+            </div>
+            <div id="sacrifice-area" style="display:none;">
+                <h2>Choose a Sacrifice</h2>
+                <label><input type="radio" name="sacrifice" value="toy" checked> Give up a favorite toy</label><br>
+                <label><input type="radio" name="sacrifice" value="happiness"> Lose some happiness</label><br>
+                <label><input type="radio" name="sacrifice" value="friend"> Say goodbye to a friend</label>
+            </div>
+            <button id="adopt-btn" style="display:none;">Adopt the Dog!</button>
+            <p id="maze-message"></p>
+        </div>
+        <div id="room-challenge" style="display:none;">
+            <p>Find your wallet and clean your room to adopt the dog!</p>
+            <div id="room-tasks">
+                <button id="find-wallet-btn">Find Wallet</button>
+                <button id="clean-room-btn">Clean Room</button>
+            </div>
+            <button id="adopt-btn2" style="display:none;">Adopt the Dog!</button>
+            <p id="room-message"></p>
+        </div>
+        <div id="final-screen" style="display:none;">
+            <h2>Congratulations!</h2>
+            <p id="final-message"></p>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

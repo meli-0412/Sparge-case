@@ -1,0 +1,115 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f8ff;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 30px;
+    text-align: center;
+}
+/* Maze styles */
+#game-area {
+    position: relative;
+    width: 520px;
+    height: 520px;
+    margin: 0 auto 20px auto;
+}
+/* Maze styles */
+#maze {
+    position: relative;
+    width: 700px;
+    height: 700px;
+    background: linear-gradient(135deg, #e0e0e0 60%, #b3e5fc 100%);
+    border: 3px solid #2196f3;
+    box-shadow: 0 4px 24px rgba(33,150,243,0.15);
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+.row {
+    display: flex;
+}
+.cell {
+    width: 70px;
+    height: 70px;
+    box-sizing: border-box;
+    border: 1.5px solid #90caf9;
+    border-radius: 12px;
+    margin: 2px;
+    transition: background 0.3s;
+}
+.cell.wall {
+    background: radial-gradient(circle, #222 60%, #607d8b 100%);
+    box-shadow: 0 2px 12px 2px #222;
+    position: relative;
+}
+.cell.wall::after {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 18px;
+    background: #000;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.shake {
+    animation: shake 0.3s;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+.cell.open {
+    background: linear-gradient(135deg, #fff 80%, #b3e5fc 100%);
+}
+.character {
+    width: 60px;
+    margin: 0 20px;
+    transition: transform 0.5s;
+    filter: drop-shadow(0 2px 8px #2196f3);
+}
+.item {
+    vertical-align: middle;
+    width: 40px !important;
+    filter: drop-shadow(0 2px 8px #e91e63);
+}
+.character {
+    width: 120px;
+    margin: 0 20px;
+    transition: transform 0.5s;
+}
+#heart {
+    transition: opacity 0.5s;
+}
+.item {
+    vertical-align: middle;
+}
+#adopt-btn {
+    padding: 10px 24px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 6px;
+    background: #4caf50;
+    color: #fff;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+#adopt-btn:active {
+    background: #388e3c;
+}
+#message {
+    font-size: 1.2em;
+    color: #333;
+    min-height: 30px;
+}
