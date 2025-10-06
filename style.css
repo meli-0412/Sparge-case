@@ -1,115 +1,71 @@
 body {
-    font-family: Arial, sans-serif;
-    background: #f0f8ff;
-    margin: 0;
-    padding: 0;
+	background: linear-gradient(135deg, #4f8cff 0%, #aeefff 100%);
+	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Segoe UI', 'Arial', sans-serif;
+	color: #fff;
+	min-height: 100vh;
+	margin: 0;
+	padding: 0;
 }
-.container {
-    max-width: 500px;
-    margin: 40px auto;
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    padding: 30px;
-    text-align: center;
+
+h1 {
+	font-size: 4em;
+	text-align: center;
+	margin-top: 40px;
+	margin-bottom: 20px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	color: #fff;
+	text-shadow: 2px 2px 8px #1a237e;
+	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Segoe UI', 'Arial', sans-serif;
 }
-/* Maze styles */
-#game-area {
-    position: relative;
-    width: 520px;
-    height: 520px;
-    margin: 0 auto 20px auto;
+
+#status {
+	font-size: 1.5em;
+	text-align: center;
+	margin-bottom: 30px;
+	color: #e3f2fd;
+	text-shadow: 1px 1px 4px #1565c0;
 }
-/* Maze styles */
-#maze {
-    position: relative;
-    width: 700px;
-    height: 700px;
-    background: linear-gradient(135deg, #e0e0e0 60%, #b3e5fc 100%);
-    border: 3px solid #2196f3;
-    box-shadow: 0 4px 24px rgba(33,150,243,0.15);
-    border-radius: 18px;
-    margin-bottom: 20px;
+
+#ingredients, #sacrifice {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 24px;
+	margin-bottom: 32px;
 }
-.row {
-    display: flex;
+
+button {
+	font-size: 2em;
+	padding: 24px 40px;
+	border-radius: 18px;
+	border: none;
+	background: linear-gradient(90deg, #1976d2 0%, #64b5f6 100%);
+	color: #fff;
+	box-shadow: 0 4px 16px rgba(30, 64, 175, 0.2);
+	cursor: pointer;
+	transition: background 0.2s, transform 0.2s;
+	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Segoe UI', 'Arial', sans-serif;
 }
-.cell {
-    width: 70px;
-    height: 70px;
-    box-sizing: border-box;
-    border: 1.5px solid #90caf9;
-    border-radius: 12px;
-    margin: 2px;
-    transition: background 0.3s;
+
+button:disabled {
+	background: #bdbdbd;
+	color: #e0e0e0;
+	cursor: not-allowed;
 }
-.cell.wall {
-    background: radial-gradient(circle, #222 60%, #607d8b 100%);
-    box-shadow: 0 2px 12px 2px #222;
-    position: relative;
+
+button:hover:not(:disabled) {
+	background: linear-gradient(90deg, #64b5f6 0%, #1976d2 100%);
+	transform: scale(1.08);
 }
-.cell.wall::after {
-    content: '';
-    display: block;
-    width: 18px;
-    height: 18px;
-    background: #000;
-    border-radius: 50%;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-.shake {
-    animation: shake 0.3s;
-}
-@keyframes shake {
-    0% { transform: translateX(0); }
-    25% { transform: translateX(-8px); }
-    50% { transform: translateX(8px); }
-    75% { transform: translateX(-8px); }
-    100% { transform: translateX(0); }
-}
-.cell.open {
-    background: linear-gradient(135deg, #fff 80%, #b3e5fc 100%);
-}
-.character {
-    width: 60px;
-    margin: 0 20px;
-    transition: transform 0.5s;
-    filter: drop-shadow(0 2px 8px #2196f3);
-}
-.item {
-    vertical-align: middle;
-    width: 40px !important;
-    filter: drop-shadow(0 2px 8px #e91e63);
-}
-.character {
-    width: 120px;
-    margin: 0 20px;
-    transition: transform 0.5s;
-}
-#heart {
-    transition: opacity 0.5s;
-}
-.item {
-    vertical-align: middle;
-}
-#adopt-btn {
-    padding: 10px 24px;
-    font-size: 1.1em;
-    border: none;
-    border-radius: 6px;
-    background: #4caf50;
-    color: #fff;
-    cursor: pointer;
-    margin-bottom: 15px;
-}
-#adopt-btn:active {
-    background: #388e3c;
-}
-#message {
-    font-size: 1.2em;
-    color: #333;
-    min-height: 30px;
+
+#mix, #reset {
+	display: block;
+	margin: 0 auto 20px auto;
+	font-size: 2.2em;
+	background: linear-gradient(90deg, #0d47a1 0%, #42a5f5 100%);
+	color: #fff;
+	font-weight: bold;
+	letter-spacing: 2px;
+	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Segoe UI', 'Arial', sans-serif;
 }

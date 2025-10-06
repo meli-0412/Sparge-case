@@ -3,48 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doll Adopts a Dog Game</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Potion Mixer</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        h1 {
+            color: #ffe66d;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            font-size: 3em;
+        }
+        
+        #status {
+            font-size: 1.5em;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        #ingredients, #sacrifice {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 8px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        button:hover:not(:disabled) {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .ingredient-btn, .sacrifice-btn {
+            display: block;
+            width: 90%;
+            max-width: 400px;
+            margin: 10px auto;
+            padding: 15px;
+            font-size: 1.3em;
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Doll Adopts a Dog</h1>
-        <div id="start-screen">
-            <p>The girl is searching for a dog to adopt...</p>
-            <button id="start-btn">Start</button>
-        </div>
-        <div id="dog-select-screen" style="display:none;">
-            <p>Choose a dog to adopt:</p>
-            <button id="choose-dog1">Dog 1 (Maze Challenge)</button>
-            <button id="choose-dog2">Dog 2 (Room Challenge)</button>
-        </div>
-        <div id="maze-challenge" style="display:none;">
-            <div id="maze">
-                <!-- Maze grid and elements will be rendered by JS -->
-            </div>
-            <div id="sacrifice-area" style="display:none;">
-                <h2>Choose a Sacrifice</h2>
-                <label><input type="radio" name="sacrifice" value="toy" checked> Give up a favorite toy</label><br>
-                <label><input type="radio" name="sacrifice" value="happiness"> Lose some happiness</label><br>
-                <label><input type="radio" name="sacrifice" value="friend"> Say goodbye to a friend</label>
-            </div>
-            <button id="adopt-btn" style="display:none;">Adopt the Dog!</button>
-            <p id="maze-message"></p>
-        </div>
-        <div id="room-challenge" style="display:none;">
-            <p>Find your wallet and clean your room to adopt the dog!</p>
-            <div id="room-tasks">
-                <button id="find-wallet-btn">Find Wallet</button>
-                <button id="clean-room-btn">Clean Room</button>
-            </div>
-            <button id="adopt-btn2" style="display:none;">Adopt the Dog!</button>
-            <p id="room-message"></p>
-        </div>
-        <div id="final-screen" style="display:none;">
-            <h2>Congratulations!</h2>
-            <p id="final-message"></p>
-        </div>
-    </div>
+    <h1>🧪 Potion Mixer 🧪</h1>
+    <div id="status">Select 5 ingredients to make a potion!</div>
+    <div id="ingredients"></div>
+    <div id="sacrifice"></div>
+    <button id="mix">Mix Potion</button>
+    <button id="reset">Reset Game</button>
+    
     <script src="game.js"></script>
 </body>
 </html>
